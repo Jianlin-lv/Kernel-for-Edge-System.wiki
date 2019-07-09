@@ -49,8 +49,9 @@ cp ./arch/arm64/boot/dts/marvell/armada-8040-mcbin.dtb  /boot/
 sync
 ```
 and also refer to the wiki for MACCHIATObin to [boot from removable storage][2].
-
+## Install SEBA
+SEBA-on-arm as one of the IEC use cases, you can refer to [README][3] to manually install SEBA on Arm servers.
 
 [1]: http://macchiatobin.net
 [2]: http://wiki.macchiatobin.net/tiki-index.php?page=Boot+from+removable+storage+-+Ubuntu
-
+[3]: ../../
