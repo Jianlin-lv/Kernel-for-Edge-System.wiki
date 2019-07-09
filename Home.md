@@ -12,9 +12,13 @@ The procedures to build kernel from source is almost the same, but there are sti
 Download Kernel Source:
 
 > mkdir -p ~/kernel/4.14.22
+
 > cd ~/kernel/4.14.22
+
 > git clone https://github.com/MarvellEmbeddedProcessors/linux-marvell .
+
 > git checkout linux-4.14.22-armada-18.09
+
 
 
 
