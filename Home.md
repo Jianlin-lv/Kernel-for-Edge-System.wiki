@@ -19,8 +19,11 @@ Download Kernel Source:
 
 `git checkout linux-4.14.22-armada-18.09`
 
-
-
+aaaaaa
+```
+create interface marvell pp2 name eth0
+set interface state mv-ppio-0/0 up
+```
 
 
 Download MUSDK Package Marvell User-Space SDK(MUSDK) is a light-weight user-space I/O driver for Marvell's Embedded Networking SoC's. The MUSDK library provides a simple and direct access to Marvell's SoC blocks to networking applications and networking infrastrucutre:
