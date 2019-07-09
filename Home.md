@@ -100,4 +100,4 @@ SEBA-on-arm as one of the IEC use cases, you can refer to [README][6] to manuall
 [3]: http://wiki.macchiatobin.net/tiki-index.php?page=Update+the+Bootloader
 [4]: http://wiki.macchiatobin.net/tiki-index.php?page=Boot+from+removable+storage+-+Ubuntu&highlight=removable#Setting_U-Boot_parameters
 [5]: http://wiki.macchiatobin.net/tiki-index.php?page=Boot+from+removable+storage+-+Ubuntu
-[6]: ../../
+[6]: ../../../src/use_cases/seba_on_arm/install/README
