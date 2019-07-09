@@ -75,7 +75,10 @@ export ARCH=arm64
 make mvebu_v8_lsp_defconfig
 make -j$(($(nproc)+1))
 ```
-
+Script is provided to facilitate the build of the kernel image, the developer needs to run with root privileges:
+```
+./setup-macbin-kernel.sh
+```
 ## Update the Kernel
 If the kernel is compiled on the MACCHIATObin board, you can easily update the kernel using the following instructions:
 ```
