@@ -48,8 +48,9 @@ cp ./arch/arm64/boot/Image /boot/
 cp ./arch/arm64/boot/dts/marvell/armada-8040-mcbin.dtb  /boot/
 sync
 ```
-Also refer to the wiki for MACCHIATObin [Boot from removable storage](http://wiki.macchiatobin.net/tiki-index.php?page=Boot+from+removable+storage+-+Ubuntu).
+Also refer to the wiki for MACCHIATObin [Boot from removable storage][2].
 
 
 [1]: http://macchiatobin.net
+[2]: http://wiki.macchiatobin.net/tiki-index.php?page=Boot+from+removable+storage+-+Ubuntu
 
