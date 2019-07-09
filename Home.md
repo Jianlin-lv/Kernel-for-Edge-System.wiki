@@ -7,7 +7,7 @@ U-boot version used: **u-boot-2018.03-armada-18.09**
 Kernel version used: **linux-4.14.22-armada-18.09**
 MUSDK version used: **musdk-armada-18.09**
 
-## Kernel 18.09 compilation steps
+## Kernel compilation steps
 The procedures to build kernel from source is almost the same, but there are still some points you need to pay attention to on MACCHIATObin board.
 Download Kernel Source:
 ```
@@ -38,10 +38,17 @@ and then compile the kernel:
 export ARCH=arm64
 make mvebu_v8_lsp_defconfig
 make -j$(($(nproc)+1))
-make modules_install
 ```
-
-
+## Update the Kernel
+If the kernel is compiled on the MACCHIATObin board, you can easily update the kernel using the following instructions:
+```
+cd ~/kernel/4.14.22
+make modules_install
+cp ./arch/arm64/boot/Image /boot/
+cp ./arch/arm64/boot/dts/marvell/armada-8040-mcbin.dtb  /boot/
+sync
+```
+Also refer to the wiki for MACCHIATObin .
 
 
 [1]: http://macchiatobin.net
