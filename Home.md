@@ -49,6 +49,7 @@ make modules_install
 cp ./arch/arm64/boot/Image /boot/
 cp ./arch/arm64/boot/dts/marvell/armada-8040-mcbin.dtb  /boot/
 sync
+reboot
 ```
 and also refer to the wiki for MACCHIATObin to [boot from removable storage][2].
 ## Install SEBA
