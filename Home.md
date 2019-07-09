@@ -10,7 +10,7 @@ Kernel version used: **linux-4.14.22-armada-18.09**
 MUSDK version used: **musdk-armada-18.09**
 ## Build and Update Bootloader
 Marvell provides detailed documentation on how to [build bootloaders from source code][4]. Note that checkout u-boot-2018.03-armada-18.09 branch is important.
-[Update the Bootloader][5]will walk you through the bootloader update process via network, i.e. using the TFTP server. In addition, you can use the USB Flash drive to update boot as following instructions:
+[Update the Bootloader][5] will walk you through the bootloader update process via network, i.e. using the TFTP server. In addition, you can use the USB Flash drive to update boot as following instructions:
 ```
 Marvell>> usb reset
 Marvell>> bubt flash-image.bin spi usb
@@ -18,7 +18,7 @@ Marvell>> reset
 Marvell>> env default -a
 Marvell>> env save
 ```
-
+**Make sure that the MACCHIATObin board does not experience power loss during the entire updating process, otherwise it will be bricked due to an unfinished bootloader update.**
 ## Kernel compilation steps
 The procedures to build kernel from source is almost the same, but there are still some points you need to pay attention to on MACCHIATObin board.
 Download Kernel Source:
