@@ -1,6 +1,8 @@
 # Deploy Kubernetes and SEBA on MACCHIATObin
+
 ## Overview
 The Marvell MACCHIATObin is a family of cost-effective and high-performance networking community boards targeting ARM64bit high end networking and storage applications. With a offering that include a fully open source software that include U-Boot, Linux, ODP and DPDK, the Marvell MACCHIATObin are optimal platforms for community developers and Independent Software Vendors (ISVs) to develop networking and storage applications. The default kernel configuration provided by Marvell does not meet the container's system requirements. So need to reconfigure and compile the kernel to meet SEBA operation，and also u-boot.We provide a kernel configuration file that has been verified on the [MACCHIATObin][1] board for developers to use.
+
 ## Prerequisites
 
 U-boot version used: **u-boot-2018.03-armada-18.09**
@@ -8,6 +10,7 @@ U-boot version used: **u-boot-2018.03-armada-18.09**
 Kernel version used: **linux-4.14.22-armada-18.09**
 
 MUSDK version used: **musdk-armada-18.09**
+
 ## Build and Update Bootloader
 Marvell provides detailed documentation on how to [build bootloaders from source code][2]. Note that checkout u-boot-2018.03-armada-18.09 branch is important.
 [This page][3] will walk you through the bootloader update process via network, i.e. using the TFTP server. In addition, you can use the USB Flash drive to update boot as following instructions:
@@ -19,6 +22,7 @@ Marvell>> env default -a
 Marvell>> env save
 ```
 **Make sure that the MACCHIATObin board does not experience power loss during the entire updating process, otherwise it will be bricked due to an unfinished bootloader update.**
+
 ## Setting U-Boot parameters 
 The U-Boot parameter for Micro SD card/USB boot can be found [here][4],but the instructions of the page do not fully apply to 18.09.It needs to be changed a little bit.
 
@@ -70,6 +74,7 @@ export ARCH=arm64
 make mvebu_v8_lsp_defconfig
 make -j$(($(nproc)+1))
 ```
+
 ## Update the Kernel
 If the kernel is compiled on the MACCHIATObin board, you can easily update the kernel using the following instructions:
 ```
@@ -81,6 +86,7 @@ sync
 reboot
 ```
 and also refer to the wiki for MACCHIATObin to [boot from removable storage][5].
+
 ## Install SEBA
 SEBA-on-arm as one of the IEC use cases, you can refer to [README][6] to manually install SEBA on Arm servers.
 
