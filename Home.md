@@ -8,6 +8,16 @@ U-boot version used: **u-boot-2018.03-armada-18.09**
 Kernel version used: **linux-4.14.22-armada-18.09**
 
 MUSDK version used: **musdk-armada-18.09**
+## Build and Update Bootloader
+Marvell provides detailed documentation on how to [build bootloaders from source code][4]. Note that checkout u-boot-2018.03-armada-18.09 branch is important.
+[Update the Bootloader][5]will walk you through the bootloader update process via network, i.e. using the TFTP server. In addition, you can use the USB Flash drive to update boot as following instructions:
+```
+Marvell>> usb reset
+Marvell>> bubt flash-image.bin spi usb
+Marvell>> reset
+Marvell>> env default -a
+Marvell>> env save
+```
 
 ## Kernel compilation steps
 The procedures to build kernel from source is almost the same, but there are still some points you need to pay attention to on MACCHIATObin board.
@@ -18,8 +28,6 @@ cd ~/kernel/4.14.22
 git clone https://github.com/MarvellEmbeddedProcessors/linux-marvell .
 git checkout linux-4.14.22-armada-18.09
 ```
-
-
 Download MUSDK Package Marvell User-Space SDK(MUSDK) is a light-weight user-space I/O driver for Marvell's Embedded Networking SoC's. The MUSDK library provides a simple and direct access to Marvell's SoC blocks to networking applications and networking infrastrucutre:
 ```
 mkdir -p ~/musdk
@@ -58,3 +66,5 @@ SEBA-on-arm as one of the IEC use cases, you can refer to [README][3] to manuall
 [1]: http://macchiatobin.net
 [2]: http://wiki.macchiatobin.net/tiki-index.php?page=Boot+from+removable+storage+-+Ubuntu
 [3]: ../../
+[4]: http://wiki.macchiatobin.net/tiki-index.php?page=Build+from+source+-+Bootloader#Build_U-Boot
+[5]: http://wiki.macchiatobin.net/tiki-index.php?page=Update+the+Bootloader
