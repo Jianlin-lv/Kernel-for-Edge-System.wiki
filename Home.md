@@ -10,7 +10,7 @@ Kernel version used: **linux-4.14.22-armada-18.09**
 MUSDK version used: **musdk-armada-18.09**
 ## Build and Update Bootloader
 Marvell provides detailed documentation on how to [build bootloaders from source code][4]. Note that checkout u-boot-2018.03-armada-18.09 branch is important.
-[Update the Bootloader][5] will walk you through the bootloader update process via network, i.e. using the TFTP server. In addition, you can use the USB Flash drive to update boot as following instructions:
+[This page][5] will walk you through the bootloader update process via network, i.e. using the TFTP server. In addition, you can use the USB Flash drive to update boot as following instructions:
 ```
 Marvell>> usb reset
 Marvell>> bubt flash-image.bin spi usb
@@ -21,6 +21,7 @@ Marvell>> env save
 **Make sure that the MACCHIATObin board does not experience power loss during the entire updating process, otherwise it will be bricked due to an unfinished bootloader update.**
 ## Setting U-Boot parameters 
 The U-Boot parameter for Micro SD card/USB boot can be found [here][6],but the instructions of the page do not fully apply to 18.09.It needs to be changed a little bit.
+
 Using Micro SD card:
 ```
 Marvell>> setenv image_name boot/Image
