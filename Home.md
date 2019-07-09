@@ -29,7 +29,7 @@ Patch Kernel Linux Kernel needs to be patched and built in order to run MUSDK on
 cd ~/kernel/4.14.22/
 git am ~/musdk/patches/linux-4.14/*.patch
 ```
-Build & Install First, replace the default kernel configuration file with defconfig-mcbin-edge which enable necessary kernel modules needed by running kubernetes, also calico:
+First, replace the default kernel configuration file with defconfig-mcbin-edge which enable necessary kernel modules needed by running kubernetes, also calico:
 ```
 cp defconfig-mcbin-edge   ~/kernel/4.14.22/arch/arm64/configs/mvebu_v8_lsp_defconfig
 ```
@@ -48,7 +48,7 @@ cp ./arch/arm64/boot/Image /boot/
 cp ./arch/arm64/boot/dts/marvell/armada-8040-mcbin.dtb  /boot/
 sync
 ```
-Also refer to the wiki for MACCHIATObin [Boot from removable storage][2].
+and also refer to the wiki for MACCHIATObin to [boot from removable storage][2].
 
 
 [1]: http://macchiatobin.net
