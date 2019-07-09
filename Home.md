@@ -24,8 +24,22 @@ mkdir -p ~/musdk
 git clone https://github.com/MarvellEmbeddedProcessors/musdk-marvell .
 git checkout musdk-armada-18.09
 ```
-
-
+Patch Kernel Linux Kernel needs to be patched and built in order to run MUSDK on the MACCHIATObin board:
+```
+cd ~/kernel/4.14.22/
+git am ~/musdk/patches/linux-4.14/*.patch
+```
+Build & Install First, replace the default kernel configuration file with defconfig-mcbin-edge which enable necessary kernel modules needed by running kubernetes, also calico:
+```
+cp defconfig-mcbin-edge   ~/kernel/4.14.22/arch/arm64/configs/mvebu_v8_lsp_defconfig
+```
+and then compile the kernel:
+```
+export ARCH=arm64
+make mvebu_v8_lsp_defconfig
+make -j$(($(nproc)+1))
+make modules_install
+```
 
 
 
