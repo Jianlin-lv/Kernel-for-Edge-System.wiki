@@ -5,6 +5,7 @@ The Marvell MACCHIATObin is a family of cost-effective and high-performance netw
 
 ## Prerequisites
 Marvell linux must apply with MUSDK provided kernel patches(see `patches/linux` in musdk repo and relevant documentation).
+
 U-boot version used: **u-boot-2018.03-armada-18.09**
 
 Kernel version used: **linux-4.14.22-armada-18.09**
