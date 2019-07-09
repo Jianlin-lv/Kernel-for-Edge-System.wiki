@@ -19,6 +19,19 @@ Marvell>> env default -a
 Marvell>> env save
 ```
 **Make sure that the MACCHIATObin board does not experience power loss during the entire updating process, otherwise it will be bricked due to an unfinished bootloader update.**
+## Setting U-Boot parameters 
+The U-Boot parameter for Micro SD card/USB boot can be found [here][6],but the instructions of the page do not fully apply to 18.09.It needs to be changed a little bit.
+Using Micro SD card:
+```
+Marvell>> setenv image_name boot/Image
+Marvell>> setenv fdt_name boot/armada-8040-mcbin.dtb
+Marvell>> setenv bootcmd 'mmc dev 1; ext4load mmc 1:1 _**$kernel_addr_r**_ $image_name;ext4load mmc 1:1 _**$fdt_addr_r**_ $fdt_name;setenv bootargs $console root=/dev/mmcblk1p1 rw rootwait pci=pcie_bus_safe cpuidle.off=1; booti _**$kernel_addr_r - $fdt_addr_r**_'
+Marvell>>  saveenv
+Marvell>>  run bootcmd
+```
+
+
+
 ## Kernel compilation steps
 The procedures to build kernel from source is almost the same, but there are still some points you need to pay attention to on MACCHIATObin board.
 Download Kernel Source:
@@ -68,3 +81,4 @@ SEBA-on-arm as one of the IEC use cases, you can refer to [README][3] to manuall
 [3]: ../../
 [4]: http://wiki.macchiatobin.net/tiki-index.php?page=Build+from+source+-+Bootloader#Build_U-Boot
 [5]: http://wiki.macchiatobin.net/tiki-index.php?page=Update+the+Bootloader
+[6]: http://wiki.macchiatobin.net/tiki-index.php?page=Boot+from+removable+storage+-+Ubuntu&highlight=removable#Setting_U-Boot_parameters
