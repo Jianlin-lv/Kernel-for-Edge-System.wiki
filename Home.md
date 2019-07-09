@@ -26,16 +26,16 @@ Using Micro SD card:
 Marvell>> setenv image_name boot/Image
 Marvell>> setenv fdt_name boot/armada-8040-mcbin.dtb
 Marvell>> setenv bootcmd 'mmc dev 1; ext4load mmc 1:1 $kernel_addr_r $image_name;ext4load mmc 1:1 $fdt_addr_r $fdt_name;setenv bootargs $console root=/dev/mmcblk1p1 rw rootwait pci=pcie_bus_safe cpuidle.off=1; booti $kernel_addr_r - $fdt_addr_r'
-Marvell>>  saveenv
-Marvell>>  run bootcmd
+Marvell>> saveenv
+Marvell>> run bootcmd
 ```
 Using USB Stick:
 ```
 Marvell>> setenv image_name boot/Image
 Marvell>> setenv fdt_name boot/armada-8040-mcbin.dtb
 Marvell>> setenv bootusb 'usb reset; ext4load usb 0:1 $kernel_addr_r $image_name;ext4load usb 0:1 $fdt_addr_r $fdt_name;setenv bootargs $console root=/dev/sda1 rw rootwait pci=pcie_bus_safe cpuidle.off=1;booti $kernel_addr_r - $fdt_addr_r'
-Marvell>>  saveenv
-Marvell>>  run bootusb
+Marvell>> saveenv
+Marvell>> run bootusb
 ```
 If U-Boot version is 17.10, you should repleace $kernel_addr_r/$fdt_addr_r by $kernel_addr/$fdt_addr.
 
